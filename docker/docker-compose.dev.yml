@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:15-alpine
+    env_file:
+      - ../env/dev.env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata2:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file:
+      - ../env/dev.env
+    ports:
+      - "8080:8082"
+    depends_on:
+      - db
+
+volumes:
+  pgdata2:
